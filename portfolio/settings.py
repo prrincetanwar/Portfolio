@@ -26,8 +26,11 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'replace-this-in-env-with-a-long-ran
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
+# ALLOWED_HOSTS = [
+#     'your-app-name.onrender.com',
+# ]
 ALLOWED_HOSTS = [
-    'your-app-name.onrender.com',
+    ".onrender.com",
 ]
 
 
