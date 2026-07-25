@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Projects | {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="page-hero section-shell">
+    <div class="container">
+        <div class="glass-card p-5" data-aos="fade-up">
+            <span class="section-kicker">Projects</span>
+            <h1 class="mt-3">Featured builds crafted for clarity, usability, and performance.</h1>
+            <p class="mt-3">A curated view of selected work with responsive layouts, clean workflows, and production-minded structure.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell section-muted">
+    <div class="container">
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-lg-6" data-aos="fade-up">
+                <article id="{{ project.slug }}" class="glass-card project-card h-100">
+                    <span class="project-badge">{{ project.name }}</span>
+                    <h3 class="mt-3">{{ project.subtitle }}</h3>
+                    <p class="mt-3">{{ project.description }}</p>
+                    <div class="project-tech d-flex flex-wrap gap-2 mt-3">
+                        {% for tech in project.tech %}
+                        <span class="chip">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="mt-4">
+                        <h6 class="mb-3">Features</h6>
+                        <ul class="feature-list">
+                            {% for feature in project.features %}
+                            <li><i class="bi bi-check2-circle me-2"></i>{{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        {% if project.view_url %}
+                        <a href="{{ project.view_url }}" class="btn btn-glass btn-sm"><i class="bi bi-eye me-1"></i>View Project</a>
+                        {% else %}
+                        <button type="button" class="btn btn-glass btn-sm disabled-link" disabled title="Coming Soon" aria-label="View Project coming soon"><i class="bi bi-eye me-1"></i>View Project</button>
+                        {% endif %}
+
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer"><i class="bi bi-window me-1"></i>Live Demo</a>
+                        {% else %}
+                        <button type="button" class="btn btn-primary btn-sm disabled-link" disabled title="Coming Soon" aria-label="Live demo coming soon"><i class="bi bi-window me-1"></i>Live Demo</button>
+                        {% endif %}
+
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer"><i class="bi bi-github me-1"></i>GitHub</a>
+                        {% else %}
+                        <button type="button" class="btn btn-outline-light btn-sm disabled-link" disabled title="Coming Soon" aria-label="GitHub repository coming soon"><i class="bi bi-github me-1"></i>GitHub</button>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

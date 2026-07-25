@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile.name }} | Portfolio{% endblock %}
+{% block content %}
+<section id="home" class="hero-section section-shell">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7" data-aos="fade-right">
+                <span class="section-kicker">Portfolio - Prince Tanwar</span>
+                <h1 class="hero-title">{{ profile.name }}</h1>
+                <div class="hero-typing-wrap">
+                    <span class="hero-subtitle">{{ profile.title }}</span>
+                    <span class="typing-text" data-typing='{{ profile.typing_texts|join:"|" }}'></span>
+                </div>
+                <p class="hero-copy">Building polished, responsive, and scalable digital experiences with Django, Python, JavaScript, and modern UI systems.</p>
+                <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-primary btn-lg" href="{% url 'download_resume' %}"><i class="bi bi-download me-2"></i>Download Resume</a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url 'contact' %}"><i class="bi bi-chat-dots me-2"></i>Contact Me</a>
+                    <a class="btn btn-glass btn-lg" href="{% url 'projects' %}"><i class="bi bi-grid-1x2 me-2"></i>View Projects</a>
+                </div>
+                <div class="social-row mt-4 d-flex flex-wrap gap-3">
+                    {% for social in social_links %}
+                    <a class="hero-social" href="{{ social.url }}" aria-label="{{ social.label }}"
+                       {% if social.external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                        <i class="bi {{ social.icon }}"></i>
+                        <span>{{ social.label }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+                <div class="row g-3 mt-5">
+                    {% for stat in stats %}
+                    <div class="col-6 col-md-3">
+                        <div class="glass-card stat-card text-center h-100">
+                            <h3 class="counter-value" data-counter>{{ stat.value }}</h3>
+                            <p class="stat-label mb-0">{{ stat.label }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-5 text-center" data-aos="fade-left">
+                <div class="profile-frame mx-auto">
+                    <div class="profile-orbit"></div>
+                    <div class="profile-photo">
+                        <div class="profile-initials">PT</div>
+                        <span class="profile-badge">Python Full Stack Developer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section-shell section-muted">
+    <div class="container">
+        <div class="section-heading text-center" data-aos="fade-up">
+            <span class="section-kicker">About</span>
+            <h2>Focused on clean code, strong fundamentals, and premium user experiences.</h2>
+        </div>
+        <div class="row g-4 align-items-center mt-2">
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="glass-card p-4 h-100">
+                    <h3 class="mb-3">{{ profile.name }}</h3>
+                    <p class="text-muted-soft mb-4">{{ profile.location }}</p>
+                    <p>{{ profile.objective }}</p>
+                    <div class="mini-badges mt-4 d-flex flex-wrap gap-2">
+                        <span class="chip">Django</span>
+                        <span class="chip">Python</span>
+                        <span class="chip">Bootstrap 5</span>
+                        <span class="chip">JavaScript</span>
+                        <span class="chip">SQLite</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="glass-card p-4 h-100">
+                            <h5>Profile</h5>
+                            <p class="mb-0">B.Tech Computer Science student preparing for full stack engineering roles, with a strong interest in product quality and architecture.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card p-4 h-100">
+                            <h5>Approach</h5>
+                            <p class="mb-0">Mobile-first design, maintainable Django structure, and UI polish tuned for interviews, internships, and international recruiters.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-4 mt-3">
+                    <h5 class="mb-3">Core Focus</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4"><div class="metric-box"><span>Scalable</span><strong>Backend</strong></div></div>
+                        <div class="col-md-4"><div class="metric-box"><span>Responsive</span><strong>Frontend</strong></div></div>
+                        <div class="col-md-4"><div class="metric-box"><span>Reliable</span><strong>Database</strong></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section-shell">
+    <div class="container">
+        <div class="section-heading text-center" data-aos="fade-up">
+            <span class="section-kicker">Skills</span>
+            <h2>Animated skill cards with progress bars and category breakdown.</h2>
+        </div>
+        <div class="row g-4 mt-2">
+            {% for category in skill_categories %}
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <div class="glass-card skill-card h-100">
+                    <div class="skill-card-head">
+                        <div class="skill-icon"><i class="bi {{ category.icon }}"></i></div>
+                        <h5>{{ category.title }}</h5>
+                    </div>
+                    <div class="skill-list">
+                        {% for skill in category.skills %}
+                        <div class="skill-item">
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span>{{ skill.name }}</span>
+                                <span>{{ skill.level }}%</span>
+                            </div>
+                            <div class="progress skill-progress">
+                                <div class="progress-bar" data-progress="{{ skill.level }}" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="section-shell section-muted">
+    <div class="container">
+        <div class="section-heading text-center" data-aos="fade-up">
+            <span class="section-kicker">Projects</span>
+            <h2>Selected work built with a focus on usability, responsiveness, and clean architecture.</h2>
+        </div>
+        <div class="project-filter mt-4 d-flex justify-content-center gap-2 flex-wrap" data-aos="fade-up">
+            <button class="btn btn-sm btn-filter active" data-filter="all">All</button>
+            <button class="btn btn-sm btn-filter" data-filter="django">Django</button>
+            <button class="btn btn-sm btn-filter" data-filter="frontend">Frontend</button>
+        </div>
+        <div class="row g-4 mt-2" id="projectGrid">
+            {% for project in projects %}
+            <div class="col-lg-6 project-item" data-category="{% if forloop.first %}django{% else %}frontend{% endif %}" data-aos="fade-up">
+                <article id="{{ project.slug }}" class="glass-card project-card h-100">
+                    <div class="project-card-top d-flex justify-content-between align-items-start gap-3">
+                        <div>
+                            <span class="project-badge">Project {{ forloop.counter }}</span>
+                            <h3 class="mt-3 mb-1">{{ project.name }}</h3>
+                            <p class="text-muted-soft mb-0">{{ project.subtitle }}</p>
+                        </div>
+                        <div class="project-number">0{{ forloop.counter }}</div>
+                    </div>
+                    <p class="mt-4">{{ project.description }}</p>
+                    <div class="project-tech d-flex flex-wrap gap-2 mt-3">
+                        {% for tech in project.tech %}
+                        <span class="chip">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="mt-4">
+                        <h6 class="mb-3">Highlights</h6>
+                        <ul class="feature-list">
+                            {% for feature in project.features %}
+                            <li><i class="bi bi-check2-circle me-2"></i>{{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        {% if project.view_url %}
+                        <a href="{{ project.view_url }}" class="btn btn-glass btn-sm"><i class="bi bi-eye me-1"></i>View Project</a>
+                        {% else %}
+                        <button type="button" class="btn btn-glass btn-sm disabled-link" disabled title="Coming Soon" aria-label="View Project coming soon"><i class="bi bi-eye me-1"></i>View Project</button>
+                        {% endif %}
+
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer"><i class="bi bi-window me-1"></i>Live Demo</a>
+                        {% else %}
+                        <button type="button" class="btn btn-primary btn-sm disabled-link" disabled title="Coming Soon" aria-label="Live demo coming soon"><i class="bi bi-window me-1"></i>Live Demo</button>
+                        {% endif %}
+
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer"><i class="bi bi-github me-1"></i>GitHub</a>
+                        {% else %}
+                        <button type="button" class="btn btn-outline-light btn-sm disabled-link" disabled title="Coming Soon" aria-label="GitHub repository coming soon"><i class="bi bi-github me-1"></i>GitHub</button>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="education" class="section-shell">
+    <div class="container">
+        <div class="section-heading text-center" data-aos="fade-up">
+            <span class="section-kicker">Education</span>
+            <h2>Timeline that reflects a steady engineering foundation.</h2>
+        </div>
+        <div class="timeline mt-5">
+            {% for item in education %}
+            <div class="timeline-item" data-aos="fade-up">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-card">
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                        <div>
+                            <h4>{{ item.degree }}</h4>
+                            <p class="mb-1">{{ item.course }}</p>
+                            <p class="text-muted-soft mb-0">{{ item.institution }} | {{ item.board }}</p>
+                        </div>
+                        <div class="timeline-meta text-md-end">
+                            <span class="chip">{{ item.year }}</span>
+                            <span class="chip ms-2">{{ item.status }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="certifications" class="section-shell section-muted">
+    <div class="container">
+        <div class="section-heading text-center" data-aos="fade-up">
+            <span class="section-kicker">Certifications</span>
+            <h2>Recognitions and credentials presented as polished animated cards.</h2>
+        </div>
+        <div class="row g-3 mt-3">
+            {% for certification in certifications %}
+            <div class="col-md-6 col-lg-3" data-aos="flip-left" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <div class="glass-card certification-card h-100">
+                    <i class="bi bi-patch-check-fill certification-icon"></i>
+                    <p class="mb-0">{{ certification }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="achievements" class="section-shell">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="glass-card p-4 h-100">
+                    <span class="section-kicker">Achievements</span>
+                    <h2 class="mt-3">Recognized for strong academic and technical performance.</h2>
+                    <ul class="feature-list mt-4">
+                        {% for achievement in achievements %}
+                        <li><i class="bi bi-award me-2"></i>{{ achievement }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="glass-card p-4 h-100">
+                    <span class="section-kicker">GitHub + LeetCode</span>
+                    <h2 class="mt-3">Developer metrics and coding practice placeholders.</h2>
+                    <div class="row g-3 mt-2">
+                        {% for stat in github_stats %}
+                        <div class="col-md-6">
+                            <div class="mini-stat-card">
+                                <h5>{{ stat.label }}</h5>
+                                <p class="mb-0">{{ stat.detail }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="row g-3 mt-4">
+                        {% for stat in leetcode_stats %}
+                        <div class="col-md-4">
+                            <div class="mini-stat-card text-center">
+                                <h3 class="mb-1">{{ stat.value }}</h3>
+                                <p class="mb-0">{{ stat.label }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section-shell section-muted">
+    <div class="container">
+        <div class="section-heading text-center" data-aos="fade-up">
+            <span class="section-kicker">Contact</span>
+            <h2>Let us build the next premium digital experience together.</h2>
+        </div>
+        <div class="row g-4 mt-2 align-items-start">
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="glass-card p-4 h-100">
+                    <h4>Connect</h4>
+                    <p class="text-muted-soft">Use the form to share your project idea, internship opportunity, or collaboration request.</p>
+                    <div class="contact-meta mt-4">
+                        <div><i class="bi bi-geo-alt"></i> {{ profile.location }}</div>
+                        <div><i class="bi bi-envelope"></i> Available via the form</div>
+                        <div><i class="bi bi-lightning-charge"></i> Fast response mindset</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="glass-card p-4">
+                    <form method="post" action="{% url 'contact' %}" class="row g-3">
+                        {% csrf_token %}
+                        <div class="col-md-6">
+                            <label for="id_name" class="form-label">Name</label>
+                            {{ contact_form.name }}
+                            {% for error in contact_form.name.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_email" class="form-label">Email</label>
+                            {{ contact_form.email }}
+                            {% for error in contact_form.email.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-12">
+                            <label for="id_subject" class="form-label">Subject</label>
+                            {{ contact_form.subject }}
+                            {% for error in contact_form.subject.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-12">
+                            <label for="id_message" class="form-label">Message</label>
+                            {{ contact_form.message }}
+                            {% for error in contact_form.message.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-send me-2"></i>Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
