@@ -163,7 +163,7 @@ DEFAULT_FROM_EMAIL = (
     os.getenv("DEFAULT_FROM_EMAIL") or os.getenv("EMAIL_HOST_USER") or "portfolio@localhost"
 )
 MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
-if CONTACT_NOTIFY_TO:
+if PRODUCTION or CONTACT_NOTIFY_TO:
     MAILERS["default"] = {
         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "OPTIONS": {
