@@ -1,0 +1,22 @@
+<section id="contact">
+  <div class="container split contact">
+    <div>
+      {% if active_page == "contact" %}<h1>Contact me</h1>{% else %}<h2>Contact me</h2>{% endif %}
+      <p>Have an internship, software engineering role or project in mind? Send me a message.</p>
+      <a class="link" href="mailto:{{ profile.email }}">{% include "icon.html" with name="envelope" %}{{ profile.email }}</a>
+      <p>{{ profile.location }}</p>
+    </div>
+    <form method="post" action="{% url 'contact' %}" class="glass-card form" id="contactForm">
+      {% csrf_token %}
+      {{ contact_form.submission_id }}
+      {{ contact_form.submission_id.errors }}
+      {{ contact_form.non_field_errors }}
+      {% for field in contact_form.visible_fields %}
+        <div class="field {{ field.name }}">
+          {{ field.label_tag }}{{ field }}{{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn primary">{% include "icon.html" with name="send" %}<span aria-live="polite">Send message</span></button>
+    </form>
+  </div>
+</section>

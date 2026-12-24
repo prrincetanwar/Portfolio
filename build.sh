@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-
-pip install -r requirements.txt
+set -euo pipefail
+python -m pip install -r requirements.txt
 python manage.py collectstatic --noinput
-python manage.py migrate
+python manage.py check --deploy
+python manage.py makemigrations --check --dry-run

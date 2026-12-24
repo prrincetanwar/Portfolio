@@ -1,0 +1,13 @@
+<section id="experience" class="band">
+  <div class="container split"><h2>Experience</h2>
+    <div class="timeline">
+    {% for job in experience %}
+      <article>
+        <span class="stamp">{{ job.employer }} · {{ job.dates }}</span>
+        <h3>{{ job.title }}</h3>
+        <ul class="points">{% for point in job.points %}<li>{{ point }}</li>{% endfor %}</ul>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+</section>

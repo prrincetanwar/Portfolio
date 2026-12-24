@@ -1,0 +1,18 @@
+<div class="filters" role="group" aria-label="Filter projects" hidden>
+  {% for key,label in filters.items %}
+    {% if key != 'django' or active_page == 'projects' %}
+    <button data-filter="{{ key }}" aria-pressed="{% if key == 'all' %}true{% else %}false{% endif %}">{{ label }}</button>
+    {% endif %}
+  {% endfor %}
+</div>
+<span class="sr-only" id="result-count" aria-live="polite"></span>
+<div class="collection">
+  {% if active_page == 'projects' %}<h2>Featured projects</h2>{% endif %}
+  <div class="grid">{% for item in featured %}{% include "project_card.html" %}{% endfor %}</div>
+</div>
+{% if active_page == 'projects' %}
+<div class="collection">
+  <h2>Additional projects</h2>
+  <div class="grid">{% for item in additional %}{% include 'project_card.html' %}{% endfor %}</div>
+</div>
+{% endif %}
