@@ -1,39 +1,23 @@
+import uuid
+from typing import ClassVar
+
 from django import forms
 
 from .models import ContactMessage
 
 
 class ContactForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field_name, field in self.fields.items():
-            field.required = True
-            existing_classes = field.widget.attrs.get('class', '')
-            field.widget.attrs['class'] = f"{existing_classes} contact-input".strip()
-            field.widget.attrs['aria-required'] = 'true'
-            field.widget.attrs['aria-label'] = field.label
-
-    def _clean_text_required(self, field_name):
-        value = (self.cleaned_data.get(field_name) or '').strip()
-        if not value:
-            raise forms.ValidationError(f'{self.fields[field_name].label} is required.')
-        return value
-
-    def clean_name(self):
-        return self._clean_text_required('name')
-
-    def clean_subject(self):
-        return self._clean_text_required('subject')
-
-    def clean_message(self):
-        return self._clean_text_required('message')
+    submission_id = forms.UUIDField(widget=forms.HiddenInput, initial=uuid.uuid4, required=False)
+    message = forms.CharField(max_length=5000, widget=forms.Textarea(attrs={"rows": 5}))
 
     class Meta:
         model = ContactMessage
-        fields = ['name', 'email', 'subject', 'message']
-        widgets = {
-            'name': forms.TextInput(attrs={'class': 'form-control form-control-lg', 'placeholder': 'Your Name'}),
-            'email': forms.EmailInput(attrs={'class': 'form-control form-control-lg', 'placeholder': 'Your Email'}),
-            'subject': forms.TextInput(attrs={'class': 'form-control form-control-lg', 'placeholder': 'Subject'}),
-            'message': forms.Textarea(attrs={'class': 'form-control form-control-lg', 'rows': 5, 'placeholder': 'Tell me about your project or opportunity'}),
+        fields = ("name", "email", "subject", "message")
+        widgets: ClassVar = {
+            "name": forms.TextInput(attrs={"autocomplete": "name"}),
+            "email": forms.EmailInput(attrs={"autocomplete": "email"}),
         }
+
+    def clean_submission_id(self):
+        # Old forms opened before an upgrade may have no ID.
+        return self.cleaned_data.get("submission_id") or uuid.uuid4()

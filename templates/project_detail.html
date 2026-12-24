@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section><div class="container narrow">
+  <a class="link" href="{% url 'projects' %}#{{ project.slug }}">← All projects</a>
+  <h1>{{ project.name }}</h1>
+  <p class="eyebrow">{{ project.subtitle }}</p>
+  <p class="lead">{{ project.description }}</p>
+  <h2>How it works</h2>
+  <ul class="points">{% for detail in project.features %}<li>{{ detail }}</li>{% endfor %}</ul>
+  <h2>Technology</h2>
+  <ul class="chips">{% for tech in project.tech %}<li>{{ tech }}</li>{% endfor %}</ul>
+  <div class="actions">
+    {% if project.github %}<a class="btn primary" href="{{ project.github }}" target="_blank" rel="noopener noreferrer">{% include "icon.html" with name="github" %}View on GitHub</a>{% endif %}
+    <a class="btn" href="{% url 'contact' %}">Contact me</a>
+  </div>
+</div></section>
+{% endblock %}

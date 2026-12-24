@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env
+.env.*
+.venv/
+venv/
+staticfiles/
+media/*
+!media/resume/
+media/resume/*
+!media/resume/PRINCE-TANWAR-22-12-2026.pdf
+!media/resume/.gitkeep
+.pytest_cache/
+.ruff_cache/
+test-results/
+.DS_Store

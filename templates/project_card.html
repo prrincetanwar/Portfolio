@@ -1,0 +1,11 @@
+<article class="glass-card project-card {{ item.slug }}" id="{{ item.slug }}" data-categories="{{ item.categories|join:' ' }}">
+  <div class="project-art" aria-hidden="true">{% include "icon.html" with name=item.icon %}</div>
+  <h3>{{ item.name }}</h3>
+  <p class="subtitle">{{ item.subtitle }}</p>
+  <p>{{ item.description }}</p>
+  <ul class="chips">{% for tech in item.tech %}<li>{{ tech }}</li>{% endfor %}</ul>
+  <div class="actions">
+    <a class="btn compact" aria-label="View project {{ item.name }}" href="{% url 'project_detail' item.slug %}">View project {% include "icon.html" with name="arrow-right" %}</a>
+    {% if item.github %}<a class="link" href="{{ item.github }}" aria-label="{{ item.name }} on GitHub" target="_blank" rel="noopener noreferrer">{% include "icon.html" with name="github" %}GitHub</a>{% endif %}
+  </div>
+</article>
